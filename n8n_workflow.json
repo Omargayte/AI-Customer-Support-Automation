@@ -1,0 +1,65 @@
+{
+  "name": "My workflow 2",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "support-test",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        -128,
+        -48
+      ],
+      "id": "ce77056d-2cb2-4849-b0c5-cfd15017cb37",
+      "name": "Webhook",
+      "webhookId": "c58ca1aa-9bfc-4c2c-8533-8e27d066747a"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8000/webhook/support",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"customer_name\": \"Omar\",\n  \"email\": \"test@example.com\",\n  \"message\": \"Hello, I need help with my order.\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        96,
+        -48
+      ],
+      "id": "035e0f3a-c93e-4634-9830-7a3ba58134b8",
+      "name": "HTTP Request"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "9fca7e1d-3b46-43c1-bd1d-a222d72dd9be",
+  "meta": {
+    "instanceId": "f00bbfceb40d9090bab72a17d4647b9bb0ac794a53247587fe39112a40c9bf69"
+  },
+  "nodeGroups": [],
+  "id": "L8AbAAusrkUWXVLs",
+  "tags": []
+}
